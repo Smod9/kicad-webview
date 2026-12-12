@@ -2,7 +2,7 @@
 
 Open examples/presentation.html through the preview server (dist/presentation.html after building). This loads the credited public OLIMEX ESP32-P4-DevKit package with its retained source/model provenance.
 
-The next source build adds [Photoreal Fast](PHOTOREAL-FAST.md): `viewer.setRenderQuality('photoreal-fast')` uses studio reflections and an invisible shadow catcher with cached 1024-pixel shadows without screen-space effects. It has a lower framebuffer budget than enhanced Presentation and remains an explicit opt-in. Published 0.7.0 does not include this preset.
+The viewer supports [Photoreal Fast](PHOTOREAL-FAST.md): `viewer.setRenderQuality('photoreal-fast')` uses studio reflections and an invisible shadow catcher with cached 1024-pixel shadows without screen-space effects. It has a lower framebuffer budget than enhanced Presentation and remains an explicit opt-in. Published 0.7.0 does not include this preset.
 
 After loading a board in 3D, call viewer.setRenderQuality('presentation'). Choose 'balanced' to restore normal rendering; 'low' and 'high' are also accepted. The method returns the active setting, including graphics fallback. Use the same method on a Viewer created through the direct browser global KiCadWebView.Viewer; hosting requires no Node runtime. The in-view Display → Quality menu exposes Presentation in any 3D embed.
 

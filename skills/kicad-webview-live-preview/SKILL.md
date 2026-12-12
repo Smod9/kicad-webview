@@ -26,7 +26,7 @@ Options:
 - `--entry <file>` — Explicit `.kicad_pcb` or `.kicad_sch` entry file (auto-detected if omitted).
 - `--view <pcb|schematic|3d>` — Initial view mode (default: `pcb`).
 - `--theme <dark|light>` — Viewer theme (default: `dark`).
-- `--sdk <path-or-url>` — Local `kicad-webview.min.js` path (auto-detects `dist/kicad-webview.min.js` if present, otherwise uses version-pinned jsDelivr `@1.2.2`).
+- `--sdk <path-or-url>` — Local `kicad-webview.min.js` path (auto-detects `dist/kicad-webview.min.js` if present, otherwise uses version-pinned jsDelivr `@2.0.5`).
 
 ## How Real-Time Updates Work
 
@@ -40,7 +40,7 @@ To hand the user a self-contained offline preview or demo they can open anywhere
 
 - Use KiCad WebView's built-in `dist/standalone-html.mjs` exporter or open `https://wayri.github.io/assets/demos/export.html` to bundle the project + viewer into one HTML file.
 - For documentation or blog embeds, point directly at the version-pinned CDN:
-  `https://cdn.jsdelivr.net/npm/@wayrisignals/kicad-webview@1.2.2/dist/kicad-webview.min.js`
+  `https://cdn.jsdelivr.net/npm/@wayrisignals/kicad-webview@2.0.5/dist/kicad-webview.min.js`
 
 ## Safety & Boundaries
 

@@ -27,7 +27,7 @@ const explicitEntry = flag('entry', '');
 const localSdkCandidate = path.resolve(__dirname, '../../../dist/kicad-webview.min.js');
 const sdkOverride = flag('sdk', '');
 const useLocalSdk = !sdkOverride && fs.existsSync(localSdkCandidate);
-const sdkUrl = sdkOverride || (useLocalSdk ? '/__sdk/kicad-webview.min.js' : 'https://cdn.jsdelivr.net/npm/@wayrisignals/kicad-webview@1.2.2/dist/kicad-webview.min.js');
+const sdkUrl = sdkOverride || (useLocalSdk ? '/__sdk/kicad-webview.min.js' : 'https://cdn.jsdelivr.net/npm/@wayrisignals/kicad-webview@2.0.5/dist/kicad-webview.min.js');
 
 if (!fs.existsSync(projectDir) || !fs.statSync(projectDir).isDirectory()) {
   console.error(`Project directory not found: ${projectDir}`);

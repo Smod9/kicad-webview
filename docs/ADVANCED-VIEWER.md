@@ -26,6 +26,6 @@ Component cross-probing applies only between the two loaded drawings. It uses ex
 
 This is an advanced viewing/navigation surface, not a blanket claim of extension feature parity. GitHub comments/authentication, review discussions, conflict resolution, revision comparisons, editable BoM workflows and native solver execution are not part of this workspace. Rendering limitations and approximate 3D model notices from the compact library remain visible. The project tree reflects manifest/bundle paths rather than reconstructing a KiCad hierarchy from filenames.
 
-## Reopenable sheet browser (0.6.0)
+## Reopenable sheet browser
 
 Use Show sheet browser or `await project.openSheetBrowser()`; close with `project.closeSheetBrowser()`. Navigator searches “sheet tree”, “sheet browser”, “sheet navigator” and “minimap” expose the same action. The panel loads only listed schematic sources, caches the current hierarchy, preserves its view across close/reopen and cancels when the project changes. See [refresh behavior and limits](EXTENSION-REFRESH.md).
