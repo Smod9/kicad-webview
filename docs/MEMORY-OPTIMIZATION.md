@@ -1,4 +1,6 @@
-# Large-board memory optimization — unreleased
+# Large-board memory optimization
+
+> Historical engineering record. Build status and measurements below apply only to the tested snapshot. See [current release](RELEASE-STATUS.md) and [current PCB benchmarks](RENDERER-COMPARISON.md).
 
 These changes are prepared for the next WebView release. Publication remains paused; published 1.0.0 assets are unchanged.
 

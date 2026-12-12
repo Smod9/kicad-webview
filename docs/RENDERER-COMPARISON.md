@@ -1,5 +1,17 @@
 # Browser renderer comparison
 
+## Published WebView 2.0.4
+
+**Current package [2.0.5](RELEASE-2.0.5.md)** uses the same rendering code. The jsDelivr and UNPKG `dist/kivi-viewer.js` files for 2.0.5 both have SHA-256 `e1d93d92f0d1c5002a10d0f682009312168fcf86ed9e2025c13cbc21f8f67e17`. Replacing the four literal `2.0.5` strings with `2.0.4` reproduces the trial module hash `834dee54d641ca2f39452c0626fd58874ea2e617c41eb9f0cf5382ba87080627`. No timing was remeasured for the documentation patch.
+
+![36 desktop trials across four viewers and three boards](images/benchmark-webview-layout.svg)
+
+The [36-trial comparison](benchmarks/webview-2.0.4-layout-trials.md) uses the exact ES module from the npm 2.0.4 tarball. The [raw matrix](benchmarks/webview-2.0.4-layout-matrix.json) identifies every module and fixture by SHA-256. Each of KERO, OLIMEX and Marble ran three rotated rounds with four viewers on Chrome 159.0.8154.58 at 1280 × 760 and DPR 1. The Intel Arc 140T used ANGLE Direct3D11. The viewer comparison used the same pinned KiCanvas, Huaqiu and Prism engines as the earlier source-build test.
+
+The wheel and pan sequences, frame timing, WebGL timer queries, heap readings and 250 ms sampled browser working sets follow the method documented below. Browser process working sets can count shared pages more than once. This measures desktop PCB Layout on identical local files. The [previous deferred-3D matrix](benchmarks/webview-deferred-3d-trials.md) remains available as a separate historical comparison.
+
+## Historical measurements and earlier test methods
+
 Measured using one headless Chrome tab, SwiftShader, and identical public KiCad PCB bytes served over loopback. The desktop viewport was 1280 × 760 at DPR 1. The narrow run used a 390 × 760 emulated viewport and the same wheel input. The board inputs were the bundled KERO Encoder PCB and the 44,059,775-byte Berkeley Lab Marble PCB at `a426777d92c0f22a546d4740b419a3937e0c1f90`.
 
 Each row is one exploratory pass. Ready includes the browser module, local board load and first rendered frames. The wheel column measures trusted wheel event to the next animation frame, including event scheduling. Last draw measures the last observable main-thread draw after the final wheel event in the observation window. GPU completion is outside this instrumentation. Heap is a single post-gesture JavaScript heap sample from a reused tab. It can include retained data from an earlier navigation. Peak process and GPU memory require separate measurements. Each engine used its own default layer set and fit policy.
@@ -161,9 +173,3 @@ The [full trial report](benchmarks/webview-deferred-3d-trials.md) and [raw data]
 The driver dispatched 48 trusted wheel events and 32 pan moves with 28 ms pauses between inputs. Ready ends after the first draw and two animation frames. Wheel response is input to the next animation frame, and final draw is elapsed time from the last wheel event to the last observed drawing call. GPU p95 uses WebGL elapsed queries per trial. Final GPU time uses the last settled query, or the last wheel query when no later draw occurs. JS heap is sampled after garbage collection. Peak RAM samples sum browser process working sets every 250 ms and can count shared pages more than once. Part selection times the synchronous WebView footprint API. Small differences can reflect trial variance.
 
 Separate gesture checks compared the exact final camera and draw command sequence with a forced redraw on all three desktop boards and a 390 px emulated Marble pinch. The later stencil-batching candidate also had pixel-matching checks on desktop OLIMEX and Marble and the emulated Marble pinch. The 45-trial performance figures apply to the deferred-3D build recorded in the dataset. [Earlier adaptive run](benchmarks/webview-adaptive-zoom-trials.md) | [Earlier fixed-delay run](benchmarks/webview-layout-trials.md)
-
-## Published WebView 2.0.4
-
-The [36-trial comparison](benchmarks/webview-2.0.4-layout-trials.md) uses the exact ES module from the npm 2.0.4 tarball. The [raw matrix](benchmarks/webview-2.0.4-layout-matrix.json) identifies every module and fixture by SHA-256. Each of KERO, OLIMEX and Marble ran three rotated rounds with four viewers on Chrome 159.0.8154.58 at 1280 × 760 and DPR 1. The Intel Arc 140T used ANGLE Direct3D11. The viewer comparison used the same pinned KiCanvas, Huaqiu and Prism engines as the earlier source-build test.
-
-The wheel and pan sequences, frame timing, WebGL timer queries, heap readings and 250 ms sampled browser working sets follow the method above. Browser process working sets can count shared pages more than once. This measures desktop PCB Layout on identical local files. The [previous deferred-3D matrix](benchmarks/webview-deferred-3d-trials.md) remains available as a separate historical comparison.

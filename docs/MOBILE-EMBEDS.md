@@ -10,7 +10,7 @@ Responsive browser checks covered narrow and short viewports. Physical iOS/Andro
 
 ## Next-release stability example
 
-Build the unreleased source and open `dist/stability-embed.html`. Its compact width selector exercises real 340 px and 390 px iframe boxes; scrollbars reduce the inner drawing width. KERO and the approved IRCA review projection share the same viewer controls and linked-selection API. Layers, inspection and navigation remain within each viewer. Use the native scroll area inside long menus; no document-wide overflow is required.
+Build from source and open `dist/stability-embed.html`. Its compact width selector exercises real 340 px and 390 px iframe boxes; scrollbars reduce the inner drawing width. KERO and the approved IRCA review projection share the same viewer controls and linked-selection API. Layers, inspection and navigation remain within each viewer. Use the native scroll area inside long menus; no document-wide overflow is required.
 
 Desktop narrow-width checks cover layout and mouse/keyboard interaction. They do not establish physical Android/iOS touch behavior, mobile GPU frame rates, battery use or host-specific Slack/Notion/Confluence acceptance. Touch gestures have separate deterministic regression tests; physical-device qualification remains a release limitation.
 

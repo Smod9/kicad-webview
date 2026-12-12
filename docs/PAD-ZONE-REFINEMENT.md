@@ -1,4 +1,6 @@
-# Pad, zone and large-board memory refinement — unreleased
+# Pad, zone and large-board memory refinement
+
+> Historical engineering record. Build status and measurements below apply only to the tested snapshot. See [current release](RELEASE-STATUS.md) and [current PCB benchmarks](RENDERER-COMPARISON.md).
 
 Publication remains paused. Core API 1.0, source/layer-colored selection, camera state, expansion and the compact warm viewer style remain intact.
 

@@ -1,5 +1,7 @@
 # Rendering and loading performance
 
+> Historical engineering record. Build status and measurements below apply only to the tested snapshot. See [current release](RELEASE-STATUS.md) and [current PCB benchmarks](RENDERER-COMPARISON.md).
+
 Version 0.1.0 coalesces model-loading visibility, clipping, selection and diagnostic refreshes into the existing draw scheduler. Empty selections skip pickable-object matching and bounding-box traversal. Close-zoom labels reuse transformed pad positions and a projection vector. No additional animation loop or polling timer is introduced by this optimization.
 
 ## Browser sample

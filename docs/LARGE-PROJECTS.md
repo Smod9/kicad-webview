@@ -11,7 +11,7 @@ PCB and schematic geometry extraction and connectivity each admit up to 1.5 mill
 A focused synthetic check covers the last of 20,001 saved parts and geometry after 1.2 million frame entries on a 32-layer board. That proves late lookup in the bounded index, not full drawing speed for 1.2 million distinct primitives. Large files can use substantially more browser memory than their source size during parsing and rendering. Internal 3D copper has not been qualified at these bounds; validate representative boards before claiming complete 3D fidelity.
 
 
-## Next release: lower retained memory (unreleased)
+## Reducing retained memory
 
 Normal viewing now prepares a shared parsed source tree without retaining canonical comparison strings or comparison-record metadata. Connectivity derives lightweight saved identities/fields from that tree when needed. Actual comparison callers retain the existing complete fingerprint behavior. UTF-8 size checks count bytes without allocating another input-sized byte buffer; acceptance limits have not been raised.
 
@@ -22,6 +22,6 @@ In the 100,000-object prepared-source synthetic check, three isolated-process me
 
 ### Reader and model residency
 
-The unreleased reader uses source spans for quoted values and shares its validated tree with 3D, avoiding a second full-board token stream/tree. Local PCB File/Blob inputs are decoded on selection; inactive board handles remain unread. Source-string collections avoid an encode/decode copy. Local file collections retain their separate 32 MiB per-file / 128 MiB aggregate bounds; these have not been raised to the hosted parser ceilings.
+The reader uses source spans for quoted values and shares its validated tree with 3D, avoiding a second full-board token stream/tree. Local PCB File/Blob inputs are decoded on selection; inactive board handles remain unread. Source-string collections avoid an encode/decode copy. Local file collections retain their separate 32 MiB per-file / 128 MiB aggregate bounds; these have not been raised to the hosted parser ceilings.
 
 Model detail admission limits scene-node growth before cloning (32,768 nodes on desktop, 8,192 on constrained devices). Excess models retain selectable saved footprint proxies with diagnostics. Large assemblies decode one model at a time; model templates and accounting reuse shared resources. See [memory measurements and remaining limits](MEMORY-OPTIMIZATION.md). Full schematic hierarchy and ZIP extraction still hold their supplied contents in memory; no universal sub-1-GiB guarantee is made.

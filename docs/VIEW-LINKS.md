@@ -1,6 +1,6 @@
 # Shareable native KiCad views
 
-## Next release (unreleased source)
+## Saved view links
 
 Saved schematic views now carry `instancePath` (saved root/sheet UUID sequence, or `null` for no explicit occurrence). A host must reopen a different occurrence even when its filename is unchanged. Forward the fourth callback argument:
 

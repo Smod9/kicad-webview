@@ -1,6 +1,6 @@
 # Public embed API
 
-This reference covers the SDK **2.0.0**, which implements the stable core contract `EMBED_API_VERSION === '1.0'`. See [stability and upgrades](API-STABILITY.md) and the [website API reference](https://wayri.github.io/kicad-webview/docs/api/).
+This reference covers the SDK **2.0.5**, which implements the stable core contract `EMBED_API_VERSION === '1.0'`. See [stability and upgrades](API-STABILITY.md) and the [website API reference](https://wayri.github.io/kicad-webview/docs/api/).
 
 | Entry point | Use |
 | --- | --- |
@@ -11,7 +11,7 @@ This reference covers the SDK **2.0.0**, which implements the stable core contra
 | `/hierarchy`, `/bom`, `/results`, `/html` | Focused entry points for hierarchy, BoM, saved results and standalone HTML. |
 | `/integrations`, `/slack` | Experimental host adapters. |
 
-Browser visitors can use the [self-hosted 2.0.0 ES module](https://wayri.github.io/assets/lib/kicad-webview/releases/2.0.0/kivi-viewer.js). The published 1.2.7 SDK remains available via versioned [jsDelivr](https://cdn.jsdelivr.net/npm/@wayrisignals/kicad-webview@1.2.7/dist/kivi-viewer.js) or [UNPKG](https://unpkg.com/@wayrisignals/kicad-webview@1.2.7/dist/kivi-viewer.js) modules directly. Give the mount an explicit height.
+Import the 2.0.5 browser module from [jsDelivr](https://cdn.jsdelivr.net/npm/@wayrisignals/kicad-webview@2.0.5/dist/kivi-viewer.js) or [UNPKG](https://unpkg.com/@wayrisignals/kicad-webview@2.0.5/dist/kivi-viewer.js). Give the mount an explicit height.
 
 ```js
 const viewer = new KiCadWebView.Viewer('#board', {theme:'dark'});
@@ -40,7 +40,7 @@ Use static self-hosted assets with an explicit mount height. Cross-origin source
 
 ## Workspace viewer
 
-See the [Workspace Viewer guide](WORKSPACE.md) for one-ribbon project navigation, live refresh, typed display commands, and workbook and plot import. The full 2.0.0 SDK exports `WorkspaceViewer`, `parseSimulationWorkbook`, and `parseSimulationCSV`.
+See the [Workspace Viewer guide](WORKSPACE.md) for one-ribbon project navigation, live refresh, typed display commands, and workbook and plot import. The full 2.0.5 SDK exports `WorkspaceViewer`, `parseSimulationWorkbook`, and `parseSimulationCSV`.
 
 ## 3D appearance and statistics
 

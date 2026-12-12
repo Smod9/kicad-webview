@@ -1,6 +1,6 @@
 # Release status
 
-The 1.2.7 source includes the dense-board motion and portable review updates. See the [1.2.7 release notes](RELEASE-1.2.7.md) and [renderer benchmarks](RENDERER-COMPARISON.md).
+[WebView 2.0.5](RELEASE-2.0.5.md) is on npm, jsDelivr and UNPKG. [Quick start](../README.md) · [36-trial comparison](RENDERER-COMPARISON.md) · [Standalone SDK ZIP and examples](https://github.com/wayri/kicad-webview/releases/tag/v2.0.2)
 
 See [GitHub Releases](https://github.com/wayri/kicad-webview/releases) for tagged sources and static downloads and [npm](https://www.npmjs.com/package/@wayrisignals/kicad-webview) for published registry versions. The core embed API is **1.0**. [API compatibility](API-STABILITY.md)
 

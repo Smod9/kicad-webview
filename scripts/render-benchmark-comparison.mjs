@@ -6,7 +6,7 @@ const file = path => new URL(path, import.meta.url);
 const dataset = JSON.parse(readFileSync(file('../docs/benchmarks/webview-2.0.4-layout-matrix.json'), 'utf8'));
 const readme = file('../README.md');
 const report = file('../docs/benchmarks/webview-2.0.4-layout-trials.md');
-const chart = file('../docs/images/benchmark-webview-2.0.4.svg');
+const chart = file('../docs/images/benchmark-webview-layout.svg');
 const start = '<!-- benchmark tables:start -->';
 const end = '<!-- benchmark tables:end -->';
 const dash = '\u2014';
@@ -121,7 +121,7 @@ function renderChart() {
     .card { fill: #1d262e; stroke: #44535e; }
   </style>
   <rect width="100%" height="100%" rx="12" fill="#13191e"/>
-  <text class="title" x="24" y="33">Published KiCad WebView 2.0.4 PCB Layout benchmark</text>
+  <text class="title" x="24" y="33">KiCad WebView 2.0.5 | PCB Layout | 36 trials on the 2.0.4 renderer</text>
   <text class="caption" x="24" y="57">${escape(dataset.environment.browser)} / ${escape(dataset.environment.gpu)} / three trials per viewer and board</text>
 ${lines.join('\n')}
 </svg>

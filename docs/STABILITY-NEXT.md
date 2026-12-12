@@ -1,4 +1,6 @@
-# Next WebView stability update — unreleased
+# WebView stability update
+
+> Historical engineering record. Build status and measurements below apply only to the tested snapshot. See [current release](RELEASE-STATUS.md) and [current PCB benchmarks](RENDERER-COMPARISON.md).
 
 Publication is paused. Published 1.0.0 and its immutable CDN/site assets retain their original bytes. These additions require the next source build; no version number is promised here.
 

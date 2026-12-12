@@ -1,4 +1,6 @@
-# Interaction and memory follow-up â€” unreleased
+# Interaction and memory follow-up
+
+> Historical engineering record. Build status and measurements below apply only to the tested snapshot. See [current release](RELEASE-STATUS.md) and [current PCB benchmarks](RENDERER-COMPARISON.md).
 
 This source update follows 1.1.1, retaining its saved back-side pad placement fix. It is not published and keeps the existing UI style and core API. Source geometry, layer colors, camera-preserving net selection and selected-net-only gold vias remain unchanged.
 

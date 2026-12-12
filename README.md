@@ -4,7 +4,7 @@
 <p align="center">
   <a href="LICENSE"><img alt="License: MPL 2.0" src="https://img.shields.io/badge/license-MPL_2.0-42dbca"></a>
   <a href="https://github.com/wayri/kicad-webview/actions/workflows/ci.yml"><img alt="Viewer checks" src="https://github.com/wayri/kicad-webview/actions/workflows/ci.yml/badge.svg?branch=main"></a>
-  <a href="https://github.com/wayri/kicad-webview/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/wayri/kicad-webview?color=2563eb"></a>
+  <a href="https://github.com/wayri/kicad-webview/tags"><img alt="GitHub release tag" src="https://img.shields.io/github/v/tag/wayri/kicad-webview?sort=semver&amp;label=GitHub%20tag&amp;color=2563eb"></a>
   <a href="https://www.npmjs.com/package/@wayrisignals/kicad-webview"><img alt="npm" src="https://img.shields.io/npm/v/@wayrisignals/kicad-webview?color=cb3837"></a>
   <a href="https://wayri.github.io/kicad-webview/docs/"><img alt="Documentation" src="https://img.shields.io/badge/docs-online-blue"></a>
   <a href="https://wayri.github.io/kicad-webview/sponsor/"><img alt="Sponsor" src="https://img.shields.io/badge/Sponsor-development-ea4aaa?logo=githubsponsors&amp;logoColor=white"></a>
@@ -30,9 +30,9 @@ For reviewing saved revisions and project files from GitHub or GitLab, see [KiCa
 
 **Embed controls** keep More and Layers above the drawing. The project selector stays visible on narrow embeds and opens saved schematic subsheets. [Try the KERO workspace](https://wayri.github.io/assets/lib/kicad-webview/releases/2.0.2/workspace.html).
 
-**WebView 2.0.1** reduces PCB rendering work and defers 3D initialization in self-contained viewers. See the [2.0.1 release notes](docs/RELEASE-2.0.1.md).
+**[WebView 2.0.5](docs/RELEASE-2.0.5.md)** is the current npm and CDN package. [Compare all 36 PCB trials](#performance-benchmarks) or [try the live circuit calculators](https://wayri.github.io/kicad-webview/#circuit-calculators).
 
-**WebView 2.0.0** adds a [single-ribbon workspace and local live preview](docs/WORKSPACE.md) for schematic, PCB, 3D, BoM and simulation results. [Release notes](docs/RELEASE-2.0.0.md) · [Try the workspace](https://wayri.github.io/assets/lib/kicad-webview/releases/2.0.2/workspace.html).
+**WebView** includes a [single-ribbon workspace and local live preview](docs/WORKSPACE.md) for schematic, PCB, 3D, BoM and simulation results. [Release notes](docs/RELEASE-2.0.5.md) · [Try the workspace](https://wayri.github.io/assets/lib/kicad-webview/releases/2.0.2/workspace.html).
 
 ## Quick start
 
@@ -41,13 +41,13 @@ For reviewing saved revisions and project files from GitHub or GitLab, see [KiCa
 ```html
 <div id="workspace" style="height:70dvh;min-height:360px"></div>
 <script type="module">
-  import { WorkspaceViewer } from 'https://wayri.github.io/assets/lib/kicad-webview/releases/2.0.2/kivi-viewer.js';
+  import { WorkspaceViewer } from 'https://cdn.jsdelivr.net/npm/@wayrisignals/kicad-webview@2.0.5/dist/kivi-viewer.js';
   const viewer = new WorkspaceViewer('#workspace');
   await viewer.loadProject('/designs/project.json');
 </script>
 ```
 
-Use the [GitHub SDK ZIP](https://github.com/wayri/kicad-webview/releases/tag/v2.0.2) for self-hosting. The npm command installs the current package. The browser examples pin the 2.0.2 SDK. [Live quick start](https://wayri.github.io/kicad-webview/docs/quick-start/).
+Use the [GitHub SDK ZIP](https://github.com/wayri/kicad-webview/releases/tag/v2.0.2) for self-hosting. The npm command installs the current package. The browser examples pin npm 2.0.5. The standalone demo ZIP remains at 2.0.2. [Live quick start](https://wayri.github.io/kicad-webview/docs/quick-start/).
 
 ### npm / ES Module
 ```sh
@@ -63,7 +63,7 @@ await viewer.load('/designs/project.zip', { view: '3d' });
 ### Direct CDN (No Build Step)
 ```html
 <div id="board" style="height: 70dvh; min-height: 360px"></div>
-<script src="https://cdn.jsdelivr.net/npm/@wayrisignals/kicad-webview@2.0.2/dist/kicad-webview.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@wayrisignals/kicad-webview@2.0.5/dist/kicad-webview.min.js"></script>
 <script>
   const viewer = new KiCadWebView.Viewer('#board', { theme: 'dark' });
   viewer.load('/designs/project.zip', { view: '3d' }).catch(console.error);
@@ -115,7 +115,7 @@ node scripts/workspace-preview.mjs /path/to/kicad-project
 
 ## Performance Benchmarks
 
-The [KiCad Online 0.68.20 comparison on Marble and KERO](https://github.com/wayri/KiCad-Online/blob/main/docs/BENCHMARKS.md) is a separate study with its own WebView baseline and trial conditions. The matrix below measures the published WebView 2.0.4 npm package.
+**WebView 2.0.5 and the tested renderer.** The published 2.0.5 ES module matches the measured 2.0.4 module byte for byte after normalizing four version strings. The tables and chart retain the actual test labels. [Module hashes and method](docs/RENDERER-COMPARISON.md#published-webview-204).
 
 **2.0.0 Marble BoM import** went from 432.8 to 394.7 ms median, with peak process memory falling from 448.2 to 387.6 MiB and identical reports. These are cold-process BoM measurements. [KERO, Marble and test method](docs/WORKSPACE.md#bom-import-benchmark).
 
@@ -123,7 +123,7 @@ The [KiCad Online 0.68.20 comparison on Marble and KERO](https://github.com/wayr
 
 [Every recorded trial](docs/benchmarks/webview-2.0.4-layout-trials.md) | [Raw GPU sampling and engine hashes](docs/benchmarks/webview-2.0.4-layout-matrix.json) | [Method and earlier comparisons](docs/RENDERER-COMPARISON.md#published-webview-204)
 
-![Published WebView 2.0.4 PCB Layout comparison on KERO, OLIMEX and Marble](docs/images/benchmark-webview-2.0.4.svg)
+![Published WebView 2.0.4 PCB Layout comparison on KERO, OLIMEX and Marble](docs/images/benchmark-webview-layout.svg)
 
 <!-- benchmark tables:start -->
 
@@ -188,7 +188,7 @@ Berkeley Lab Marble: WebView 2.0.4 final redraw was 30 ms (Huaqiu ECAD Viewer SD
 
 **Ready** covers viewer initialization, local PCB loading, and the first draw plus two animation frames. **Wheel response** is input-to-next-frame latency. **Final draw** is elapsed time from the last wheel input to the last observed drawing call. Frame gaps use browser animation-frame timestamps. FPS is derived from the median frame gap. Heap is read after navigation and input settle, followed by garbage collection. **¹ Peak RAM** is the sampled sum of the Chrome process working sets across load and both gestures. Shared pages can appear in multiple working sets. The browser is reused with back/forward caching disabled. Part selection measures the synchronous WebView footprint UUID API call, excluding paint. Dashes indicate unmeasured values.
 
-The benchmark used three rotated trials on each board and viewer, with identical local files and each viewer’s default layers and fit. Browser frame timing includes scheduling overhead. GPU times use asynchronous WebGL elapsed queries around draw commands. Compositing and physical phone performance were outside this run. [Detailed method and raw trials](docs/RENDERER-COMPARISON.md#published-webview-204) · [Shorter comparison and separate 3D tests](https://wayri.github.io/kicad-webview/docs/performance/) · [Archived 1.2.4 charts](https://wayri.github.io/kicad-webview/#benchmarks-124)
+The benchmark used three rotated trials on each board and viewer, with identical local files and each viewer’s default layers and fit. Browser frame timing includes scheduling overhead. GPU times use asynchronous WebGL elapsed queries around draw commands. Compositing and physical phone performance were outside this run. [Detailed method and raw trials](docs/RENDERER-COMPARISON.md#published-webview-204) · [Shorter comparison and separate 3D tests](https://wayri.github.io/kicad-webview/docs/performance/)
 
 ## Feature Comparison
 

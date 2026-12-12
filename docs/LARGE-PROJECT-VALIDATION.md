@@ -1,5 +1,7 @@
 # Large open-source project validation — 1.1.0 candidate
 
+> Historical engineering record. Build status and measurements below apply only to the tested snapshot. See [current release](RELEASE-STATUS.md) and [current PCB benchmarks](RENDERER-COMPARISON.md).
+
 Publication is paused. These checks cover the current source candidate, not published 1.0.0 bytes or installed clients. Core API 1.0 and MPL-2.0 remain unchanged.
 
 ## Source and acknowledgements

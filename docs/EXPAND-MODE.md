@@ -1,6 +1,6 @@
 # Expand mode and net shine-through
 
-Expand mode is available in stable 0.8.0. Release 1.0.0 adds context fading for unselected vias while expanded.
+Expand mode fades unrelated vias when a net is highlighted.
 
 ```js
 await viewer.load('/designs/project.json', {view:'3d'});
@@ -33,4 +33,4 @@ Selected nets use native layer colors by default. In expanded Dim mode, only the
 
 ## Next release: deterministic restoration
 
-Unreleased source adds `viewer.setExpand(65, {animate:false})` to apply a pose immediately and cancel outstanding expansion motion. The default remains smooth animated motion. Shareable 3D views preserve expansion and restore it before camera/selection; net highlighting does not request a top view. Explicit part locating remains the action that flips/focuses a part.
+Use `viewer.setExpand(65, {animate:false})` to apply a pose immediately and cancel outstanding expansion motion. The default remains smooth animated motion. Shareable 3D views preserve expansion and restore it before camera/selection; net highlighting does not request a top view. Explicit part locating remains the action that flips/focuses a part.

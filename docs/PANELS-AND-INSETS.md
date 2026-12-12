@@ -67,12 +67,11 @@ an additional bounded renderer, so use the default 2D preview on constrained
 devices. This is a read-only library feature, with no comments or design editing.
 
 These examples use ordinary browser modules and require no Node.js on the
-embedding website. Use the locally built bundle containing these APIs; a
-previously published package does not gain new source features automatically.
+embedding website. Use the [current browser module](PUBLIC-API.md).
 
 ## Design reference
 
-Interaction patterns were reviewed against [KiCAD Prism](https://github.com/krishna-swaroop/KiCAD-Prism), including its stable overlay rails and contextual cross-probing. The implementation uses WebView's own renderers, source identity checks and host controls. These are unreleased local-development additions. Use the matching rebuilt distribution. Source regressions and local Chromium/GPU smoke checks passed; installed-extension and physical-device acceptance remain separate.
+Interaction patterns were reviewed against [KiCAD Prism](https://github.com/krishna-swaroop/KiCAD-Prism), including its stable overlay rails and contextual cross-probing. The implementation uses WebView's own renderers, source identity checks and host controls. Source regressions and local Chromium/GPU smoke checks passed; installed-extension and physical-device acceptance remain separate.
 
 The viewer retains its own ribbon, popup styling, theme tokens and explicit buttons. Workflow references do not define its visual design. Context previews reuse the normal viewer controls; major locate, cross-selection and focus actions are automated using saved identities.
 
@@ -96,6 +95,6 @@ cannot replay an earlier click or clear the parent's selection. An explicit
 continue to cross-select through the normal saved-identity checks.
 
 
-## Next release: repeated-sheet previews
+## Repeated-sheet previews
 
-Unreleased source retains the selected saved UUID occurrence when opening an inset. Navigating to another occurrence of the same filename closes the old preview, preventing stale inherited sheet text. Insets still have independent cameras; fitting the preview does not fit the parent. This does not add cross-sheet netlist inference.
+The viewer retains the selected saved UUID occurrence when opening an inset. Navigating to another occurrence of the same filename closes the old preview, preventing stale inherited sheet text. Insets still have independent cameras; fitting the preview does not fit the parent. This does not add cross-sheet netlist inference.

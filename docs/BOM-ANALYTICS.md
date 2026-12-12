@@ -5,7 +5,7 @@ Available in 0.5.0. This independent read-only panel uses the same saved KiCad s
 ```html
 <div id="board" style="height:65dvh;min-height:320px"></div>
 <div id="bom"></div>
-<script src="https://cdn.jsdelivr.net/npm/@wayrisignals/kicad-webview@0.5.0/dist/kicad-webview.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@wayrisignals/kicad-webview@2.0.5/dist/kicad-webview.min.js"></script>
 <script>
 const viewer = new KiCadWebView.Viewer('#board', {theme:'dark'});
 const bom = new KiCadWebView.BOMViewer('#bom', {viewer});
@@ -22,7 +22,7 @@ Click a part to select and locate its exact saved UUID in the attached viewer. I
 
 ```js
 import {buildBOM, analyzeBoard, bomToCSV} from
-  'https://cdn.jsdelivr.net/npm/@wayrisignals/kicad-webview@0.5.0/dist/bom-viewer.js';
+  'https://cdn.jsdelivr.net/npm/@wayrisignals/kicad-webview@2.0.5/dist/bom-viewer.js';
 const source = await fetch('/designs/board.kicad_pcb').then(r => {
   if (!r.ok) throw new Error('Board request failed');
   return r.text();

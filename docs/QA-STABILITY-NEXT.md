@@ -1,5 +1,7 @@
 # Next stability update: validation scope
 
+> Historical engineering record. Build status and measurements below apply only to the tested snapshot. See [current release](RELEASE-STATUS.md) and [current PCB benchmarks](RENDERER-COMPARISON.md).
+
 Unreleased source validation. Publication and live-site/CDN deployment remain paused. Published 1.0.0 assets were not overwritten.
 
 ## Automated checks

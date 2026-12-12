@@ -1,14 +1,14 @@
 # Highlight and layer inspection
 
 
-## Unreleased source additions
+## Layer presets
 
-These changes are prepared in source and are not part of the published 1.0.0 package yet.
+See the [public API](PUBLIC-API.md) for the current browser module.
 
 In the **2D PCB** Layers menu, **Overview** shows only saved `F.Cu`, `B.Cu`, `F.SilkS`, `B.SilkS` and `Edge.Cuts` layers. It is a distinct explicit preset; it stays selected when the board has only those layers and All happens to show the same set. Inner copper, fabrication and courtyard layers are excluded. Manual layer edits, focus/clear focus, Restore and document replacement clear the chosen-preset indicator. Restore retains the original visibility snapshot across consecutive presets and focus operations. Overview does not change the camera and is not offered for 3D or manufacturing views.
 
 ```js
-viewer.setLayerPreset('overview'); // unreleased source API; requires 2D PCB
+viewer.setLayerPreset('overview'); // requires 2D PCB
 console.log(viewer.getLayerState().preset); // 'overview'
 viewer.setLayers(['F.Cu', 'Edge.Cuts']); // preset becomes null
 viewer.restoreLayerView();

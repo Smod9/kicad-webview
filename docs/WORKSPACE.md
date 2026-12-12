@@ -1,6 +1,6 @@
 # Workspace viewer
 
-The Workspace Viewer is included in KiCad WebView 2.0.0. It uses one drawing renderer and one top ribbon for **Schematic**, **Layout**, **3D** and **BoM**. The file chooser also opens worksheets and manufacturing drawings. Properties reuse the compact bottom-right panel, or the bottom panel in a narrow embed. Blue and gold chrome is available in both dark and light modes.
+The Workspace Viewer is included in KiCad WebView 2.0.5. It uses one drawing renderer and one top ribbon for **Schematic**, **Layout**, **3D** and **BoM**. The file chooser also opens worksheets and manufacturing drawings. Properties reuse the compact bottom-right panel, or the bottom panel in a narrow embed. Blue and gold chrome is available in both dark and light modes.
 
 ## Open a local project
 
@@ -10,7 +10,7 @@ From the WebView checkout with Node.js 22 or later:
 node scripts/workspace-preview.mjs /path/to/my-kicad-project
 ```
 
-Open the localhost URL printed by the command. The preview serves project drawings and linked WRL/GLB files from the chosen directory. It follows saved changes and keeps the active camera on a refreshed drawing. A save to an inactive, already-listed schematic or board does not rebuild the visible renderer. The 2.0.0 npm artifact provides the CLI as `kicad-webview`. See the [release status](https://wayri.github.io/kicad-webview/docs/releases/) for registry availability.
+Open the localhost URL printed by the command. The preview serves project drawings and linked WRL/GLB files from the chosen directory. It follows saved changes and keeps the active camera on a refreshed drawing. A save to an inactive, already-listed schematic or board does not rebuild the visible renderer. The 2.0.5 npm artifact provides the CLI as `kicad-webview`. See the [release status](https://wayri.github.io/kicad-webview/docs/releases/) for registry availability.
 
 ## Embed a workspace
 
